@@ -153,4 +153,4 @@ Check the `git status` output before committing. `panel-config.json` and `.secre
 
 ## License
 
-Add a license of your choice before publishing.
+GNU General Public License v3.0
