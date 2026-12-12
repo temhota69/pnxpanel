@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1B1B20"><title>PNX Panel</title>
+<link rel="stylesheet" href="/static/style.css">
+<div class="app" id="app">
+<aside class="side">
+ <div class="brand"><span class="mark">P</span><b>PNX Panel</b><button id="collapse" class="icon" title="Collapse" data-ico="chevL"></button></div>
+ <nav id="nav"></nav>
+</aside>
+<div class="main">
+ <header class="top">
+  <button id="menu" class="icon" title="Menu" data-ico="menu"></button>
+  <div id="status" data-s="offline"><i></i><b>Offline</b></div>
+  <div class="ctl">
+   <button class="ok" data-do="start" data-ico="play">Start</button>
+   <button data-do="restart" data-ico="restart">Restart</button>
+   <button class="stop" data-do="stop" data-ico="stop">Stop</button>
+  </div>
+ </header>
+ <main class="content">
+
+ <section class="view on" id="console">
+  <div class="stats">
+   <div class="stat"><small>Uptime</small><b id="up" class="num">-</b></div>
+   <div class="stat"><small>Players online</small><b id="online" class="num">0</b></div>
+   <div class="stat"><small>Free disk</small><b id="disk" class="num">-</b></div>
+   <div class="stat"><small>Plugins</small><b id="plugcount" class="num">-</b></div>
+  </div>
+  <div id="alerts"></div>
+  <div class="console">
+   <div class="ctoolbar">
+    <input id="filter" type="search" placeholder="Filter log" autocomplete="off">
+    <select id="level"><option value="all">All</option><option value="warn">Warnings and errors</option><option value="error">Errors</option></select>
+    <a class="btn" href="/api/log.txt">Download log</a>
+   </div>
+   <div id="log"></div>
+   <form id="form" class="cmdbar"><span class="prompt">&gt;</span>
+    <input id="cmd" placeholder="Type a command (up arrow = history)" autocomplete="off" spellcheck="false" list="cmds">
+    <button class="ok">Send</button></form>
+   <datalist id="cmds"></datalist>
+  </div>
+  <div class="row">
+   <button data-cmd="list">List players</button>
+   <button data-cmd="save-all">Save world</button>
+   <button data-cmd="help">Help</button>
+  </div>
+ </section>
+
+ <section class="view" id="players">
+  <div class="card">
+   <div class="row between"><h2>Players</h2><button id="refreshp" data-ico="restart">Refresh</button></div>
+   <div class="ptabs" id="ptabs"></div>
+   <div id="pbody"></div>
+  </div>
+ </section>
+
+
+ <section class="view" id="plugins">
+  <div class="card">
+   <label class="drop">Choose a plugin (.jar) or drop it here<input type="file" accept=".jar" data-up="plugins-upload"></label>
+   <ul class="list" id="pluglist"></ul>
+  </div>
+ </section>
+
+ <section class="view" id="packs">
+  <div class="card">
+   <label class="drop">Choose or drop a resource pack (.mcpack / .zip)<input type="file" accept=".zip,.mcpack" data-up="packs-upload"></label>
+   <ul class="list" id="packlist"></ul>
+  </div>
+ </section>
+
+ <section class="view" id="build">
+  <div class="card">
+   <label class="drop">Choose or drop a source .zip, it builds right away<input type="file" accept=".zip" data-up="build"></label>
+   <pre id="out" class="out">No build yet.</pre>
+  </div>
+ </section>
+
+ <section class="view" id="files">
+  <div class="files-layout">
+   <div class="card"><h2>Server files</h2><div id="flist"></div></div>
+   <div class="card">
+    <div class="bar">
+     <div class="ftitle"><b id="fname">Select a file</b><small id="fmeta" class="faint"></small></div>
+     <div class="row">
+      <span class="dirty" id="dirty" hidden>Unsaved</span>
+      <button id="mode" hidden>Text editor</button>
+      <button id="restore" hidden>Restore backup</button>
+      <button id="save" class="ok" disabled>Saved</button>
+     </div>
+    </div>
+    <div id="easy" hidden><input id="search" type="search" placeholder="Search settings" class="wide"><div id="opts"></div></div>
+    <textarea id="code" spellcheck="false" autocapitalize="off"></textarea>
+    <div class="statusbar"><span id="flines">-</span><span id="fchars">-</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="backups">
+  <div class="card">
+   <div class="row between"><h2>Backups</h2><button class="ok" id="bCreate" data-ico="copy">Back up worlds</button></div>
+   <ul class="list" id="blist"></ul>
+  </div>
+ </section>
+
+ <section class="view" id="settings">
+  <div class="card">
+   <h2>Server</h2>
+   <label class="opt"><span>Address<small>Shown in the header with a copy button</small></span><input id="address" placeholder="play.example.com" autocomplete="off"></label>
+   <label class="opt"><span>Restart after a crash<small>Up to 3 attempts within 10 minutes</small></span><input type="checkbox" class="switch" id="crash"></label>
+   <label class="opt"><span>Auto restart<small>Every N hours, 0 = off</small></span><input type="number" id="hours" min="0" max="168" style="width:110px"></label>
+  </div>
+  <div class="card">
+   <h2>Java</h2>
+   <label class="opt"><span>Minimum RAM<small>For example 2G or 1024M</small></span><input id="minram" style="width:110px"></label>
+   <label class="opt"><span>Maximum RAM<small>For example 4G or 4096M</small></span><input id="maxram" style="width:110px"></label>
+   <label class="opt"><span>Extra arguments<small>Optional, applied on the next start</small></span><input id="jextra" placeholder="-XX:+UseG1GC" autocomplete="off"></label>
+   <p class="note">Changes apply the next time the server starts.</p>
+  </div>
+  <div class="card">
+   <h2>Panel</h2>
+   <label class="opt"><span>Auto-scroll console</span><input type="checkbox" class="switch" id="follow" checked></label>
+   <label class="opt"><span>Console font size</span><select id="size" style="width:110px"><option>11</option><option selected>13</option><option>15</option><option>17</option></select></label>
+   <label class="opt"><span>Confirm before stop, kick and ban</span><input type="checkbox" class="switch" id="confirm" checked></label>
+   <div class="row" style="margin-top:10px"><button id="logout" data-ico="logout">Log out</button></div>
+  </div>
+  <div class="card">
+   <h2>Remote access</h2>
+   <p class="note">The panel listens on all network interfaces on port 8080. From another device on your Tailscale network, open:</p>
+   <code class="val">http://TAILSCALE-IP:8080</code>
+   <p class="note">Run <code>tailscale ip -4</code> on this computer to find the address.</p>
+  </div>
+ </section>
+
+ </main>
+</div>
+</div>
+<div id="scrim" class="scrim" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script src="/static/panel.js" defer></script></html>

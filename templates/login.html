@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>PNX Panel - Login</title>
+<meta name="theme-color" content="#1B1B20"><link rel="stylesheet" href="/static/style.css">
+<body class="login"><form method="post" class="card login-card">
+<span class="mark">P</span><h1>PNX Panel</h1>
+{% if error %}<p class="bad-msg" role="alert">{{ error }}</p>{% endif %}
+<label>Password<input name="password" type="password" autocomplete="current-password" required autofocus></label>
+<label class="check"><input type="checkbox" name="remember" checked>Remember me for 30 days</label>
+<button class="ok">Log in</button></form></html>
