@@ -47,8 +47,6 @@ Windows (PowerShell):
 
 ```powershell
 cd server-folder\panel
-py -3.12 -m venv .venv
-.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
